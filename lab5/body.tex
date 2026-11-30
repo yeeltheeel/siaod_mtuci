@@ -1,4 +1,4 @@
-\%\chapter*{Введение}
+%\chapter*{Введение}
 \ssr{Введение}
 
 Целью данной лабораторной работы является:
@@ -21,9 +21,9 @@
 
 Фиксированный набор данных представлен в таблице~\ref{tab1}.
 
-\begin{table}
-	\label{tab1}
+\begin{table}[!htbp]
 	\caption{Исходный набор пользовательских отзывов}
+	\label{tab1}
 	\begin{tabularx}{\textwidth}{|c|X|}
 		\hline
 		\textbf{ID} & \textbf{Текст отзыва} \\\hline
@@ -42,79 +42,119 @@
 
 \ssection{Задание 1. Наивный поиск и КМП}
 
-Реализация алгоритма представлены в листинге~\ref{key1}.
-Результат работы представлен в листинге~\ref{output1}.
+Реализация алгоритмов naive\_search(text, pattern), prefix\_function(pattern) и kmp\_search(text, pattern) представлены в листинге~\ref{key1}.
+Результат их работы представлен в листинге~\ref{output1}.
 
 \lstinputlisting[
-	\label{key1}
+	label={key1}
 	style=python, 
-	caption={},
+	caption={Naive, prefix и kmp},
 	linerange={20-61}
 ]{main.py}
 
 % \lstinputlisting[
 % 	label={output1},
-% 	caption={},
+% 	caption={Вывод поиска},
 % 	style=text,
-% 	linerange={}
+% 	linerange={1-12}
 % ]{output.txt}
+
+\begin{center}
+	\VerbatimInput[
+	firstline=1, lastline=12,
+	frame=single, numbers=left, numbersep=5pt,
+	fontsize=\footnotesize, tabsize=4, breaklines=true
+	]{text_search_lab/output.txt}
+	\captionof{lstlisting}{Вывод поиска}
+	\label{output1}
+\end{center}
 
 \ssection{Задание 2. Префиксное дерево Trie}
 
-Реализация алгоритма представлены в листинге~\ref{key2}.
-Результат работы представлен в листинге~\ref{output2}.
+Реализация класса Trie представлены в листинге~\ref{key2}.
+Результат его работы представлен в листинге~\ref{output2}.
 
 \lstinputlisting[
-	\label{key2}
+	label={key2}
 	style=python, 
 	caption={Класс Trie},
-	linerange={73}
+	linerange={83-130}
 ]{main.py}
 
 % \lstinputlisting[
 % 	label={output2},
-% 	caption={},
+% 	caption={Вывод работы класса},
 % 	style=text,
-% 	linerange={}
+% 	linerange={13-15}
 % ]{output.txt}
+
+\begin{center}
+	\VerbatimInput[
+	firstline=13, lastline=15,
+	frame=single, numbers=left, numbersep=5pt,
+	fontsize=\footnotesize, tabsize=4, breaklines=true
+	]{text_search_lab/output.txt}
+	\captionof{lstlisting}{Вывод работы класса}
+	\label{output2}
+\end{center}
 
 \ssection{Задание 3. Инвертированный и позиционный индексы}
 
-Реализация алгоритма представлены в листинге~\ref{key3}.
+Реализация алгоритма phrase\_search(query) представлена в листинге~\ref{key3}.
 Результат работы представлен в листинге~\ref{output3}.
 
 \lstinputlisting[
-	\label{key3}
+	label={key3}
 	style=python, 
-	caption={},
-	linerange={1}
+	caption={phrase\_search},
+	linerange={148-160}
 ]{main.py}
 
 % \lstinputlisting[
 % 	label={output3},
-% 	caption={},
+% 	caption={Вывод поиска},
 % 	style=text,
-% 	linerange={}
+% 	linerange={16}
 % ]{output.txt}
+
+\begin{center}
+	\VerbatimInput[
+	firstline=16, lastline=16,
+	frame=single, numbers=left, numbersep=5pt,
+	fontsize=\footnotesize, tabsize=4, breaklines=true
+	]{text_search_lab/output.txt}
+	\captionof{lstlisting}{Вывод поиска}
+	\label{output3}
+\end{center}
 
 \ssection{Задание 4. Ранжирование результатов и вывод}
 
-Реализация алгоритма представлены в листинге~\ref{key4}.
-Результат работы представлен в листинге~\ref{output4}.
+Реализация алгоритма score(t, d) представлена в листинге~\ref{key4}.
+Результат его работы представлен в листинге~\ref{output4}.
 
 \lstinputlisting[
-	\label{key4}
+	label={key4}
 	style=python, 
-	caption={},
-	linerange={1}
+	caption={TF, DF, IDF, score},
+	linerange={173-188}
 ]{main.py}
 
 % \lstinputlisting[
 % 	label={output4},
-% 	caption={},
+% 	caption={Вывод ранжирования},
 % 	style=text,
-% 	linerange={}
+% 	linerange={17-}
 % ]{output.txt}
+
+\begin{center}[!htbp]
+	\VerbatimInput[
+	firstline=17, 
+	frame=single, numbers=left, numbersep=5pt,
+	fontsize=\footnotesize, tabsize=4
+	]{text_search_lab/output.txt}
+	\captionof{lstlisting}{Вывод ранжирования}
+	\label{output4}
+\end{center}
 
 \ssr{Вывод}
 
@@ -145,8 +185,7 @@
 	Лемматизация приводит слово к словарной форме.
 	Все три нужны для нормализации: чтобы слово в различых его формах считалось одним термином индекса.
 	\item \textit{Как меняется значение IDF при уменьшении числа документов, содержащих слово?}\newline
-	IDF = ln((N + 1) / (df + 1)) + 1. 
-	При уменьшении DF (слово встречается в меньшем числе документов) знаменатель (df + 1) уменьшается, а IDF увеличивается.
+	При уменьшении DF (слово встречается в меньшем числе документов) знаменатель (df + 1) уменьшается, а IDF = ln((N + 1) / (df + 1)) + 1 увеличивается.
 	\item \textit{Чем BM25 отличается по идее от простого TF-IDF?}\newline
 	BM25 развивает идею с учетом длины документа и насыщения частоты.
 	В простом TF-IDF вес термина растет линейно с TF, что переоценивает многократные повторы.

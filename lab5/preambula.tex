@@ -19,6 +19,8 @@
 \usepackage{pgfplots}
 \usepackage{tikz}
 \usepackage{hyperref}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
 
 % general formatting
 
@@ -61,6 +63,30 @@
 
 \lstset{
 	style=python,
+	inputpath=text_search_lab/
+}
+
+\lstdefinestyle{text}{
+	basicstyle=\ttfamily\footnotesize,
+	keywordstyle=\color{black},
+	stringstyle=\color{black},
+	commentstyle=\color{black},
+	numbers=left,
+	numberstyle=\tiny,
+	stepnumber=1,
+	numbersep=5pt,
+	frame=single,
+	tabsize=4,
+	captionpos=b,
+	breaklines=true,
+	breakatwhitespace=true,
+	literate={_}{{\textunderscore}}1,
+	extendedchars=true,
+	inputencoding=utf8
+}
+
+\lstset{
+	style=text,
 	inputpath=text_search_lab/
 }
 

@@ -1,0 +1,20 @@
+naive: [0, 2, 4]
+kmp: [0, 2, 4]
+comment 0: naive=[8, 39], kmp=[8, 39]
+comment 1: naive=[0], kmp=[0]
+comment 2: naive=[], kmp=[]
+comment 3: naive=[29], kmp=[29]
+comment 4: naive=[34], kmp=[34]
+comment 5: naive=[], kmp=[]
+comment 6: naive=[8], kmp=[8]
+comment 7: naive=[], kmp=[]
+comment 8: naive=[], kmp=[]
+comment 9: naive=[0], kmp=[0]
+search: 'доставка'=True, 'достав'=False
+starts_with 'дост'=True
+suggest 'дост'=['доставка']
+phrase_search: 'доставка поддержка'=[], 'быстрая доставка'=[0, 4, 6], 'поиск товаров'=[2, 7]
+TF-IDF ranking for query: быстрая доставка
+0 4.6924 Быстрая доставка и удобное приложение. Доставка без задержек.
+4 3.2404 Отличное качество товара, быстрая доставка.
+6 3.2404 Быстрая доставка, хороший сервис и поддержка.
