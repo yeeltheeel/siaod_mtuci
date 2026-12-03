@@ -1,0 +1,134 @@
+% \chapter*{Введение}
+\ssr{Введение}
+
+Целью данной лабораторной работы является:
+\begin{itemize}
+	\item изучить применение вероятностных структур данных для обработки потоков информации; 
+	\item реализовать Bloom Filter, Count Sketch, HyperLogLog, KLL Sketch и Skip List, оценить характер их ошибок, влияние параметров на точность и объем памяти;
+	\item отличать приближенные структуры от рандомизированных структур с точными результатами.
+\end{itemize}
+
+Задачи:
+\begin{enumerate}
+	\item научиться обрабатывать один поток событий веб-сервиса несколькими структурами данных; 
+	\item научиться сравнивать приближенные ответы с точными эталонами и объяснять, почему выбранная структура подходит для конкретной операции.
+\end{enumerate}
+
+\ssr{Выполнение}
+
+\ssection{Задание 1. Bloom Filter: принадлежность и ложные срабатывания}
+
+Реализация класса Bloom Filter представлена в листинге~\ref{key1}.
+%Результат работы представлен в листинге~\ref{output1}.
+
+%\begin{figure}[!htbp]
+%	\centering
+%	% \includegraphics[width=0.6\linewidth]{""}
+%	\caption{}
+%\end{figure}
+%\FloatBarrier
+
+ \lstinputlisting[
+ 	label={key1},
+ 	style=python, 
+ 	caption={Класс Bloom Filter},
+ 	linerange={1}
+ ]{main.py}
+
+% \lstinputlisting[
+% 	label={output1},
+% 	caption={},
+% 	style=text,
+% 	linerange={1}
+% ]{output.txt}
+
+\ssection{Задание 2. Count Sketch: частоты пользователей}
+
+Реализация класса Count Sketch представлена в листинге~\ref{key2}.
+
+\lstinputlisting[
+	label={key2},
+	style=python, 
+	caption={Класс Count Sketch},
+	linerange={1}
+]{main.py}
+
+\ssection{Задание 3. HyperLogLog: уникальные пользователи}
+
+Реализация класса HyperLogLog представлена в листинге~\ref{key3}.
+
+\lstinputlisting[
+	label={key3},
+	style=python, 
+	caption={Класс HyperLogLog},
+	linerange={1}
+]{main.py}
+
+\ssection{Задание 4. KLL Sketch: оценка квантилей времени ответа}
+
+Реализация класса KLL Sketch представлена в листинге~\ref{key4}.
+
+\lstinputlisting[
+	label={key4},
+	style=python, 
+	caption={Класс KLL Sketch},
+	linerange={1}
+]{main.py}
+
+\ssection{Задание 5. Skip List: точный поиск в упорядоченных событиях}
+
+Реализация класса Skip List представлена в листинге~\ref{key5}.
+
+\lstinputlisting[
+	label={key5},
+	style=python, 
+	caption={Класс Skip List},
+	linerange={1}
+]{main.py}
+
+\ssection{Задание 6. Итоговое сравнение структур}
+
+Результат стравнения структур представлен в таблице~\ref{tab1}.
+
+\begin{table}[!htbp]
+	\caption{Сводные результаты экспериментов}
+	\label{tab1}
+	\begin{tabularx}{\textwidth}{|X|X|X|X|}
+		\hline
+		\textbf{Структура} & \textbf{Параметры} & \textbf{Эталон/проверка} & \textbf{Полученный результат} \\\hline
+		Bloom Filter &  & 0 ложных отрицаний &  \\\hline
+		Count Sketch &  & Точные частоты Counter &  \\\hline
+		HyperLogLog &  & 1968 уникальных &  \\\hline
+		KLL Sketch &  & P95 = 1813 мс &  \\\hline
+		Skip List &  & Корректные поиск/удаление &  \\\hline
+	\end{tabularx}
+\end{table}
+
+\ssr{Вывод}
+
+В ходе лабораторной работы были:
+\begin{itemize}
+	\item изучены применение вероятностных структур данных для обработки потоков информации; 
+	\item реализованы Bloom Filter, Count Sketch, HyperLogLog, KLL Sketch и Skip List, оценены характер их ошибок, влияние параметров на точность и объем памяти;
+	\item получены знания о том, как отличать приближенные структуры от рандомизированных структур с точными результатами.
+\end{itemize}
+
+\ssr{Контрольные вопросы}
+\begin{enumerate}
+	\item \textit{Чем приближённая структура отличается от рандомизированной структуры с точным ответом?}\newline
+	
+	\item \textit{Почему Bloom Filter допускает ложноположительные ответы и как параметры m и k влияют на их долю?}\newline
+	
+	\item \textit{Зачем Count Sketch нужны хеш корзины, хеш знака и медиана оценок?}\newline
+	
+	\item \textit{Почему оценка частоты Count Sketch может быть выше или ниже точной частоты?}\newline
+	
+	\item \textit{Как HyperLogLog оценивает количество уникальных ключей и как число регистров влияет на точность?}\newline
+	
+	\item \textit{Как KLL Sketch выполняет уплотнение уровней и для чего нужны веса 2\^i?}\newline
+	
+	\item \textit{Как Skip List сохраняет порядок при вставке произвольных ключей и какова сложность поиска?}\newline
+	
+	\item \textit{Как выбрать структуру для проверки принадлежности, частот, уникальных элементов, квантилей и упорядоченного поиска?}\newline
+	
+\end{enumerate}
