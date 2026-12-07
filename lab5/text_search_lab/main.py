@@ -72,7 +72,7 @@ for i, review in enumerate(data):
 	text = review.lower()
 	naive_positions = naive_search(text, query)
 	kmp_positions = kmp_search(text, query)
-	print("comment {}: naive={}, kmp={}".format(
+	print("comment_id={}: naive={}, kmp={}".format(
 		i, 
 		naive_positions, 
 		kmp_positions
@@ -193,9 +193,9 @@ ranked = sorted(
 	key=lambda item: (-item[0], item[1])
 )
 
-print("TF-IDF ranking for query: {}".format(query))
+# print("TF-IDF ranking for query: {}".format(query))
 for relevance, doc_id in ranked[:3]:
-	print("{} {} {}".format(
+	print("id={} score={} comment={}".format(
 		doc_id,
 		round(relevance, 4),
 		data[doc_id]

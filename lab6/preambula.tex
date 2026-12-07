@@ -19,6 +19,8 @@
 \usepackage{pgfplots}
 \usepackage{tikz}
 \usepackage{hyperref}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
 
 % general formatting
 
@@ -61,8 +63,32 @@
 
 \lstset{
 	style=python,
-	inputpath=stream_lab/
+	inputpath=text_search_lab/
 }
+
+%\lstdefinestyle{text}{
+	%	basicstyle=\ttfamily\footnotesize,
+	%	keywordstyle=\color{black},
+	%	stringstyle=\color{black},
+	%	commentstyle=\color{black},
+	%	numbers=left,
+	%	numberstyle=\tiny,
+	%	stepnumber=1,
+	%	numbersep=5pt,
+	%	frame=single,
+	%	tabsize=4,
+	%	captionpos=b,
+	%	breaklines=true,
+	%	breakatwhitespace=true,
+	%	literate={_}{{\textunderscore}}1,
+	%	extendedchars=true,
+	%	inputencoding=utf8
+	%}
+%
+%\lstset{
+	%	style=text,
+	%	inputpath=text_search_lab/
+	%}
 
 % graphics 
 
@@ -180,6 +206,25 @@
 	\section*{#1}
 	\addcontentsline{toc}{section}{#1}
 	\markboth{#1}{#1}
+}
+
+\newcommand{\lstoutputvebatim}[4][]{
+	\begin{center}
+		\VerbatimInput[
+		firstnumber=1,
+		frame=single, 
+		numbers=left, 
+		numbersep=5pt,
+		fontsize=\footnotesize, 
+		tabsize=4, 
+		breaklines=true,
+		#1
+		]{#2}
+		\vspace{-10pt}
+		\captionsetup[lstlisting]{skip=2pt}
+		\captionof{lstlisting}{#3}
+		\label{#4}
+	\end{center}
 }
 
 \newcommand{\floor}[1]{

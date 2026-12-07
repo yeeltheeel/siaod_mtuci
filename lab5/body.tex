@@ -46,7 +46,7 @@
 Результат их работы представлен в листинге~\ref{output1}.
 
 \lstinputlisting[
-	label={key1}
+	label={key1},
 	style=python, 
 	caption={Naive, prefix и kmp},
 	linerange={20-61}
@@ -61,10 +61,18 @@
 
 \begin{center}
 	\VerbatimInput[
-	firstline=1, lastline=12,
-	frame=single, numbers=left, numbersep=5pt,
-	fontsize=\footnotesize, tabsize=4, breaklines=true
+		firstline=1, 
+		lastline=12,
+		firstnumber=1,
+		frame=single, 
+		numbers=left, 
+		numbersep=5pt,
+		fontsize=\footnotesize, 
+		tabsize=4, 
+		breaklines=true
 	]{text_search_lab/output.txt}
+	\vspace{-10pt}
+	\captionsetup[lstlisting]{skip=2pt}
 	\captionof{lstlisting}{Вывод поиска}
 	\label{output1}
 \end{center}
@@ -75,7 +83,7 @@
 Результат его работы представлен в листинге~\ref{output2}.
 
 \lstinputlisting[
-	label={key2}
+	label={key2},
 	style=python, 
 	caption={Класс Trie},
 	linerange={83-130}
@@ -90,10 +98,18 @@
 
 \begin{center}
 	\VerbatimInput[
-	firstline=13, lastline=15,
-	frame=single, numbers=left, numbersep=5pt,
-	fontsize=\footnotesize, tabsize=4, breaklines=true
+		firstline=13, 
+		lastline=15,
+		firstnumber=1,
+		frame=single, 
+		numbers=left, 
+		numbersep=5pt,
+		fontsize=\footnotesize, 
+		tabsize=4, 
+		breaklines=true
 	]{text_search_lab/output.txt}
+	\vspace{-10pt}
+	\captionsetup[lstlisting]{skip=2pt}
 	\captionof{lstlisting}{Вывод работы класса}
 	\label{output2}
 \end{center}
@@ -104,7 +120,7 @@
 Результат работы представлен в листинге~\ref{output3}.
 
 \lstinputlisting[
-	label={key3}
+	label={key3},
 	style=python, 
 	caption={phrase\_search},
 	linerange={148-160}
@@ -119,10 +135,18 @@
 
 \begin{center}
 	\VerbatimInput[
-	firstline=16, lastline=16,
-	frame=single, numbers=left, numbersep=5pt,
-	fontsize=\footnotesize, tabsize=4, breaklines=true
+		firstline=16, 
+		lastline=16,
+		firstnumber=1,
+		frame=single, 
+		numbers=left, 
+		numbersep=5pt,
+		fontsize=\footnotesize, 
+		tabsize=4, 
+		breaklines=true
 	]{text_search_lab/output.txt}
+	\vspace{-10pt}
+	\captionsetup[lstlisting]{skip=2pt}
 	\captionof{lstlisting}{Вывод поиска}
 	\label{output3}
 \end{center}
@@ -133,7 +157,7 @@
 Результат его работы представлен в листинге~\ref{output4}.
 
 \lstinputlisting[
-	label={key4}
+	label={key4},
 	style=python, 
 	caption={TF, DF, IDF, score},
 	linerange={173-188}
@@ -146,12 +170,20 @@
 % 	linerange={17-}
 % ]{output.txt}
 
-\begin{center}[!htbp]
+\begin{center}
 	\VerbatimInput[
-	firstline=17, 
-	frame=single, numbers=left, numbersep=5pt,
-	fontsize=\footnotesize, tabsize=4
+		firstline=17, 
+		lastline=last,
+		firstnumber=1,
+		frame=single, 
+		numbers=left, 
+		numbersep=5pt,
+		fontsize=\footnotesize, 
+		tabsize=4, 
+		breaklines=true
 	]{text_search_lab/output.txt}
+	\vspace{-10pt}
+	\captionsetup[lstlisting]{skip=2pt}
 	\captionof{lstlisting}{Вывод ранжирования}
 	\label{output4}
 \end{center}
