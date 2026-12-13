@@ -1,0 +1,206 @@
+% \chapter*{Введение}
+\ssr{Введение}
+
+Целью данной лабораторной работы является:
+\begin{itemize}
+	\item изучить генетический и муравьиный алгоритмы, алгоритм имитации отжига;
+	\item получить навыки их применения для решения задачи коммивояжёра и сравнить результаты с точным решением, полученным полным перебором.
+\end{itemize}
+
+% Задачи:
+% \begin{enumerate}
+% 	\item --;
+% \end{enumerate}
+
+\ssr{Выполнение}
+
+\ssection{Задание 1. Подготовка данных и полный перебор}
+
+Исходные данные представлены в листинге~\ref{key1}.
+% Результат работы представлен в листинге~\ref{output1}.
+
+%\begin{figure}[!htbp]
+%	\centering
+%	% \includegraphics[width=0.6\linewidth]{""}
+%	\caption{Скриншот}
+%\end{figure}
+%\FloatBarrier
+
+% \lstinputlisting[
+% 	label={key1},
+% 	style=python, 
+% 	caption={Исходные данные},
+% 	linerange={1}
+% ]{main.py}
+
+% \lstinputlisting[
+% 	label={output1},
+% 	caption={Вывод},
+% 	style=text,
+% 	linerange={1}
+% ]{output.txt}
+
+%\lstoutputvebatim
+%{dir/output.txt}
+%{Вывод поиска}
+%{lst:output1}
+
+%\lstoutputvebatim[firstline=1,lastline=1]{dir/output.txt}{Вывод}{output1}
+
+\ssection{Задание 2. Генетический алгоритм}
+
+Реализация генетического алгоритма представлена в листинге~\ref{key2}.
+Результат работы представлен в листинге~\ref{output2}.
+График лучшей и средней длины тура по поколениям представлен на рисунке~\ref{graph2}.
+
+\lstinputlisting[
+	label={key2},
+	style=python, 
+	caption={Генетический алгоритм},
+	linerange={1}
+]{main.py}
+
+\lstinputlisting[
+	label={output2},
+	caption={Вывод лучшего маршрута и его длины},
+	linerange={1}
+]{output.txt}
+
+\begin{figure}[!htbp]
+	\centering
+	% \includegraphics[width=0.6\linewidth]{""}
+	\caption{График лучшей и средней длины тура по поколениям}
+	\label{graph2}
+\end{figure}
+\FloatBarrier
+
+\ssection{Задание 3. Муравьиный алгоритм}
+
+Реализация муравьиного алгоритма представлена в листинге~\ref{key3}.
+Результат работы представлен в листинге~\ref{output3}.
+График рекорда по итерациям представлен на рисунке~\ref{graph3}.
+
+\lstinputlisting[
+	label={key3},
+	style=python, 
+	caption={Муравьиный алгоритм},
+	linerange={1}
+]{main.py}
+
+\lstinputlisting[
+	label={output3},
+	caption={Вывод лучшего маршрута и его длины},
+	linerange={1}
+]{output.txt}
+
+\begin{figure}[!htbp]
+	\centering
+	% \includegraphics[width=0.6\linewidth]{""}
+	\caption{График рекорда по итерациям}
+	\label{graph3}
+\end{figure}
+\FloatBarrier
+
+\ssection{Задание 4. Алгоритм имитации отжига}
+
+Реализация алгоритма имитации отжига представлена в листинге~\ref{key4}.
+Результат работы представлен в листинге~\ref{output4}.
+График текущей и лучшей найденной длины маршрута по шагам представлен на рисунке~\ref{graph4}.
+
+\lstinputlisting[
+	label={key4},
+	style=python, 
+	caption={Алгоритм имитации отжига},
+	linerange={1}
+]{main.py}
+
+\lstinputlisting[
+	label={output4},
+	caption={Вывод лучшего маршрута и его длины},
+	linerange={1}
+]{output.txt}
+
+\begin{figure}[!htbp]
+	\centering
+	% \includegraphics[width=0.6\linewidth]{""}
+	\caption{График текущей и лучшей найденной длины маршрута по шагам}
+	\label{graph4}
+\end{figure}
+\FloatBarrier
+
+\ssection{Задание 5. Сравнение алгоритмов}
+
+Результаты сравнения работы алгоритмов для восьми и двадцати городов предствлены в таблицах~\ref{tab1} и~\ref{tab2} соответственно. 
+
+\begin{table}
+	\caption{Результаты для восьми городов}
+	\label{tab1}
+	\begin{tabularx}{\textwidth}{|X|X|X|X|X|X|}
+		\hline
+		Алгоритм & Лучшая длина & Средняя длина & Худшая длина & Среднее время, с & Среднее ε, \% \\\hline
+		Полный перебор  &  &  &  &  &  \\\hline
+		Генетический    &  &  &  &  &  \\\hline
+		Муравьиный      &  &  &  &  &  \\\hline
+		Имитация отжига &  &  &  &  &  \\\hline
+	\end{tabularx}
+\end{table}
+
+\begin{table}
+	\caption{Результаты для двадцати городов}
+	\label{tab2}
+	\begin{tabularx}{\textwidth}{|X|X|X|X|X|}
+		\hline
+		Алгоритм & Лучшая длина & Средняя длина & Худшая длина & Среднее время, с \\\hline
+		Генетический    &  &  &  &  \\\hline
+		Муравьиный      &  &  &  &  \\\hline
+		Имитация отжига &  &  &  &  \\\hline
+	\end{tabularx}
+\end{table}
+
+Карта с тремя лучшими замкнутыми маршрутами представлена на рисунке~\ref{map5}.
+
+\begin{figure}[!htbp]
+	\centering
+	% \includegraphics[width=0.6\linewidth]{""}
+	\caption{Три лучших замкнутых маршрута}
+	\label{map5}
+\end{figure}
+\FloatBarrier
+
+% вывод о качестве, разбросе результатов и времени
+
+\ssr{Вывод}
+
+В ходе лабораторной работы были:
+\begin{itemize}
+	\item изучены генетический и муравьиный алгоритмы, алгоритм имитации отжига;
+	\item получены навыки их применения для решения задачи коммивояжёра и проведено сравнение результаты с точным решением, полученным полным перебором.
+\end{itemize}
+
+\ssr{Контрольные вопросы}
+\begin{enumerate}
+	\item \textit{В чём заключается задача коммивояжёра и почему маршрут должен быть замкнутым?}\newline
+
+	\item \textit{Как вычисляется число различных циклов в симметричной TSP?}\newline
+
+	\item \textit{Почему полный перебор непрактичен для большого количества городов?}\newline
+
+	\item \textit{Что такое хромосома, популяция и функция приспособленности?}\newline
+
+	\item \textit{Почему обычное скрещивание не подходит для перестановок? Как работает OX?}\newline
+
+	\item \textit{Для чего применяются мутация и элитизм?}\newline
+
+	\item \textit{Как феромон и расстояние влияют на выбор следующего города муравьём?}\newline
+
+	\item \textit{Как происходит испарение и накопление феромонов?}\newline
+
+	\item \textit{Как оператор 2-opt изменяет маршрут?}\newline
+
+	\item \textit{Почему отжиг может принимать ухудшающие решения и как температура влияет на вероятность принятия?}\newline
+
+	\item \textit{Чем текущее решение отличается от лучшего найденного решения?}\newline
+
+	\item \textit{Зачем при сравнении метаэвристик использовать несколько запусков и одинаковый бюджет оценок?}\newline
+
+\end{enumerate}
