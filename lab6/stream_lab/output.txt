@@ -1,0 +1,31 @@
+bloom_filter: m=32768, bytes=4096, fn=0, fp_rate=0.18025, theory=0.1741
+bloom_filter: m=65536, bytes=8192, fn=0, fp_rate=0.025, theory=0.0199
+bloom_filter: m=131072, bytes=16384, fn=0, fp_rate=0.00075, theory=0.0013
+count_sketch(d=5): w=64, mae=22.695630081300813
+count_sketch(d=5): w=256, mae=5.411585365853658
+count_sketch(d=5): w=1024, mae=1.9903455284552845
+hyper_log_log: p=6, m=64, estimate=2308.08, exact=1968, err=0.1728, rep_unchanged=1.0000
+hyper_log_log: p=8, m=256, estimate=1947.89, exact=1968, err=0.0102, rep_unchanged=1.0000
+hyper_log_log: p=10, m=1024, estimate=1894.47, exact=1968, err=0.0374, rep_unchanged=1.0000
+kll_sketch: k=64, stored=81, mass=12000
+        p(50)=251, exact=257
+        p(90)=442, exact=441
+        p(95)=1043, exact=1813
+kll_sketch: k=128, stored=169, mass=12000
+        p(50)=259, exact=257
+        p(90)=440, exact=441
+        p(95)=1863, exact=1813
+kll_sketch: k=256, stored=353, mass=12000
+        p(50)=258, exact=257
+        p(90)=443, exact=441
+        p(95)=1730, exact=1813
+skip_list: search(0)=3450, search(999)=157, search(1999)=440
+skip_list: search(5000)=None [missing]
+skip_list: delete(999)=True, search(999)=None
+skip_list: items_sorted=True, size=1999
+
+bf : m=131072, k=5 & false=0 & fp=0.07
+cs : w=1024, d=5 & mae=1.9903
+hll: p=10 & est=1894.47 & err=3.7363
+kll: k=256 & p95=1730 & saved=353
+sl : p=0.5, max_level=12 & check=True
