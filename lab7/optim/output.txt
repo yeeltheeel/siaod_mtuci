@@ -1,1 +1,20 @@
-test
+cities_8: Lopt=360.770468
+cities_8: Popt=[0, 1, 2, 3, 7, 4, 5, 6] Lopt=352.307534, count=2520
+genetic: Popt=[1, 0, 6, 5, 4, 3, 2, 7] Lopt=356.6220124266796, count=4000
+saved: ../assets\graph2.jpg
+ant: Popt=[3, 2, 1, 0, 6, 5, 4, 7] Lopt=352.307534, count=4000
+C:\Users\yekat\Documents\uni\mtuci\sem5\siaod\lab7\optim\main.py:288: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend()
+saved: ../assets\graph3.jpg
+simulated_annealing: Popt=[3, 2, 1, 0, 6, 5, 4, 7] Lopt=352.307534, count=4000
+saved: ../assets\graph4.jpg
+
+352.307534 & 352.307534 & 352.307534 & 0.004379 & 0.000000 \\\hline
+352.307534 & 352.738982 & 356.622012 & 0.048058 & 0.122463 \\\hline
+352.307534 & 352.307534 & 352.307534 & 0.111485 & 0.000000 \\\hline
+352.307534 & 352.307534 & 352.307534 & 0.018804 & 0.000000 \\\hline
+
+484.934027 & 528.063272 & 568.378815 & 0.067777 \\\hline
+472.601139 & 473.223264 & 475.814189 & 0.466522 \\\hline
+472.601139 & 484.505372 & 503.804162 & 0.025003 \\\hline
+saved: ../assets\map5.jpg
