@@ -23,26 +23,28 @@ balanced [10, 20, 30] is [20, 10, 30]
 double rotation of [30, 10, 20] is [20, 10, 30]
 double rotation of [10, 30, 20] is [20, 10, 30]
 
-range_sum_naive elapsed=0.7601s
+range_sum_naive elapsed=0.7431s
 
 build_prefix elapsed=0.0068s
-range_sum_prefix elapsed=0.0003s
+range_sum_prefix elapsed=0.0004s
 
-elapsed fenwick range_sum=1208820s, sum=1208820s for range[66998, 91007]
-elapsed fenwick range_sum=929396s, sum=929396s for range[9642, 27989]
-elapsed fenwick range_sum=14142s, sum=14142s for range[98345, 98603]
-elapsed fenwick range_sum=113434s, sum=113434s for range[68688, 70956]
-elapsed fenwick range_sum=1018573s, sum=1018573s for range[49169, 69335]
+fenwick range_sum=50890s, sum=50890s for range[75196, 76182]
+fenwick range_sum=3442022s, sum=3442022s for range[30503, 98593]
+fenwick range_sum=664223s, sum=664223s for range[75878, 88959]
+fenwick range_sum=327547s, sum=327547s for range[50569, 57022]
+fenwick range_sum=253257s, sum=253257s for range[62445, 67468]
 
-seg_tree=1208820 for range[66998, 91007]
-seg_tree=929396 for range[9642, 27989]
-seg_tree=14142 for range[98345, 98603]
-seg_tree=113434 for range[68688, 70956]
-seg_tree=1018573 for range[49169, 69335]
+seg_tree=50890 for range[75196, 76182]
+seg_tree=3442022 for range[30503, 98593]
+seg_tree=664223 for range[75878, 88959]
+seg_tree=327547 for range[50569, 57022]
+seg_tree=253257 for range[62445, 67468]
 
-seg_tree_mms=(1208820, 1, 100) for range[66998, 91007]
-seg_tree_mms=(929396, 1, 100) for range[9642, 27989]
-seg_tree_mms=(14142, 2, 100) for range[98345, 98603]
-seg_tree_mms=(113434, 1, 100) for range[68688, 70956]
-seg_tree_mms=(1018573, 1, 100) for range[49169, 69335]
+seg_tree_mms=(50890, 1, 100) for range[75196, 76182]
+seg_tree_mms=(3442022, 1, 100) for range[30503, 98593]
+seg_tree_mms=(664223, 1, 100) for range[75878, 88959]
+seg_tree_mms=(327547, 1, 100) for range[50569, 57022]
+seg_tree_mms=(253257, 1, 100) for range[62445, 67468]
 
+sid_tree=[3, 4, 5, 6, 10, 17, 19, 23, 25, 33, 44, 50, 53, 68, 70, 71, 76, 88, 95, 98]
+for sid=17 range_sum_naive=10183, range_sum=10183

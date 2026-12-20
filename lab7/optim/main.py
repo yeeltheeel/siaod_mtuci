@@ -191,15 +191,15 @@ print("genetic: Popt={} Lopt={}, count={}".format(
 
 fig, axes = plt.subplots(1, 2, figsize=(14, 4.5))
 for ax, tag, cities in zip(axes, ("cities_8", "cities_20"), (cities_8, cities_20)):
-    genetic_alorithm(cities, seed=0)
-    hb, ha = LAST_HISTORY["GA"]
-    ax.plot(hb, color="tab:blue", label="best")
-    ax.plot(ha, color="tab:orange", label="mean")
-    ax.set_xlabel("generation")
-    ax.set_ylabel("tour len")
-    ax.set_title("ga - {}".format(tag))
-    ax.grid(True, alpha=0.3)
-    ax.legend()
+	genetic_alorithm(cities, seed=0)
+	hb, ha = LAST_HISTORY["GA"]
+	ax.plot(hb, color="tab:blue", label="best")
+	ax.plot(ha, color="tab:orange", label="mean")
+	ax.set_xlabel("generation")
+	ax.set_ylabel("tour len")
+	ax.set_title("ga - {}".format(tag))
+	ax.grid(True, alpha=0.3)
+	ax.legend()
 plt.tight_layout()
 save_fig(fig, "graph2")
 plt.close(fig)
@@ -278,14 +278,14 @@ print("ant: Popt={} Lopt={:.6f}, count={}".format(
 
 fig, axes = plt.subplots(1, 2, figsize=(14, 4.5))
 for ax, tag, cities in zip(axes, ("cities_8", "cities_20"), (cities_8, cities_20)):
-    ant_alorithm(cities, seed=0)
-    (hb,) = LAST_HISTORY["ACO"]
-    ax.plot(hb, color="tab:green")
-    ax.set_xlabel("iteration")
-    ax.set_ylabel("record")
-    ax.set_title("aco - {}".format(tag))
-    ax.grid(True, alpha=0.3)
-    ax.legend()
+	ant_alorithm(cities, seed=0)
+	(hb,) = LAST_HISTORY["ACO"]
+	ax.plot(hb, color="tab:green")
+	ax.set_xlabel("iteration")
+	ax.set_ylabel("record")
+	ax.set_title("aco - {}".format(tag))
+	ax.grid(True, alpha=0.3)
+	ax.legend()
 plt.tight_layout()
 save_fig(fig, "graph3")
 plt.close(fig)
@@ -338,15 +338,15 @@ print("simulated_annealing: Popt={} Lopt={:.6f}, count={}".format(
 
 fig, axes = plt.subplots(1, 2, figsize=(14, 4.5))
 for ax, tag, cities in zip(axes, ("cities_8", "cities_20"), (cities_8, cities_20)):
-    simulated_annealing_algorithm(cities, seed=0)
-    hb, ha = LAST_HISTORY["SA"]
-    ax.plot(hb, color="tab:red", alpha=0.5, label="current")
-    ax.plot(ha, color="tab:red", label="best")
-    ax.set_xlabel("step")
-    ax.set_ylabel("length")
-    ax.set_title("sa - {}".format(tag))
-    ax.grid(True, alpha=0.3)
-    ax.legend()
+	simulated_annealing_algorithm(cities, seed=0)
+	hb, ha = LAST_HISTORY["SA"]
+	ax.plot(hb, color="tab:purple", alpha=0.5, label="current")
+	ax.plot(ha, color="tab:red", label="best")
+	ax.set_xlabel("step")
+	ax.set_ylabel("length")
+	ax.set_title("sa - {}".format(tag))
+	ax.grid(True, alpha=0.3)
+	ax.legend()
 plt.tight_layout()
 save_fig(fig, "graph4")
 plt.close(fig)
@@ -362,10 +362,10 @@ algos = [
 ]
 
 def measure_build_time(cities, K=5):
-    t0 = perf_counter()
-    for _ in range(K):
-        build_distance_matrix(cities)
-    return (perf_counter() - t0) / K
+	t0 = perf_counter()
+	for _ in range(K):
+		build_distance_matrix(cities)
+	return (perf_counter() - t0) / K
 
 def get_time(func, seeds, cities, matr, Lopt, K=10):
 	per_call = []
@@ -431,7 +431,7 @@ fig, axes = plt.subplots(1, 3, figsize=(18, 6))
 for ax, (name, res) in zip(axes, stats20):
 	best_idx = res["results"].index(res["best"])
 	best_path = res["paths"][best_idx]
-	plot_route(ax, cities_20, best_path,"{}: L={:.4f}".format(name, res["best"]))
+	plot_route(ax, cities_20, best_path, "{}: L={:.4f}".format(name, res["best"]))
 plt.tight_layout()
 save_fig(fig, "map5")
 plt.close(fig)

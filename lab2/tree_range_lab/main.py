@@ -439,20 +439,20 @@ sensor_ids = list(set([randint(1, 100) for i in range(20)]))
 sensor_tree = None
 sensors = dict()
 for sid in sensor_ids:
-	data = [randint(0, 100) for i in range(K)]
-	sensors[sid] = {
-		'sid': sid,
-		'data': data,
-		'fen_tree': FenwickTree(data),
-		'seg_tree': SegmentTreeMMS(data)
-	}
-	sensor_tree = insert(sensor_tree, sid)
+    data = [randint(0, 100) for i in range(K)]
+    sensors[sid] = {
+        'sid': sid,
+        'data': data,
+        'fen_tree': FenwickTree(data),
+        'seg_tree': SegmentTreeMMS(data)
+    }
+    sensor_tree = insert(sensor_tree, sid)
 print('sid_tree={}'.format(inorder(sensor_tree)))
 sid = sensor_ids[5]
 l = 100
 r = 300
 print('for sid={} range_sum_naive={}, range_sum={}'.format(
-	sid,
-	range_sum_naive(sensor_tree[sid].data, l, r),
-	sensor_tree[sid].fen_tree(l, r),
+    sid,
+    range_sum_naive(sensors[sid]['data'], l, r),
+    sensors[sid]['fen_tree'].range_sum(l, r),
 ))
