@@ -306,7 +306,7 @@ class FenwickTree:
 
 fen_tree = FenwickTree(vals)
 for l, r in ranges[:5]:
-    print('fenwick range_sum={}s, sum={}s for range[{}, {}]'.format(
+	print('fenwick range_sum={}s, sum={}s for range[{}, {}]'.format(
 		fen_tree.range_sum(l, r), 
 		sum(vals[l:r+1]),
 		l, r
@@ -351,7 +351,7 @@ class SegmentTree:
 
 seg_tree = SegmentTree(vals)
 for l, r in ranges[:5]:
-    print('seg_tree={} for range[{}, {}]'.format(
+	print('seg_tree={} for range[{}, {}]'.format(
 		seg_tree.query(l, r),
 		l, r
 	)) 
@@ -427,7 +427,7 @@ class SegmentTreeMMS(SegmentTree):
 
 seg_tree_mms = SegmentTreeMMS(vals)
 for l, r in ranges[:5]:
-    print('seg_tree_mms={} for range[{}, {}]'.format(
+	print('seg_tree_mms={} for range[{}, {}]'.format(
 		seg_tree_mms.query(l, r),
 		l, r
 	)) 
@@ -439,20 +439,31 @@ sensor_ids = list(set([randint(1, 100) for i in range(20)]))
 sensor_tree = None
 sensors = dict()
 for sid in sensor_ids:
-    data = [randint(0, 100) for i in range(K)]
-    sensors[sid] = {
-        'sid': sid,
-        'data': data,
-        'fen_tree': FenwickTree(data),
-        'seg_tree': SegmentTreeMMS(data)
-    }
-    sensor_tree = insert(sensor_tree, sid)
+	data = [randint(0, 100) for i in range(K)]
+	sensors[sid] = {
+		'sid': sid,
+		'data': data,
+		'fen_tree': FenwickTree(data),
+		'seg_tree': SegmentTreeMMS(data)
+	}
+	sensor_tree = insert(sensor_tree, sid)
 print('sid_tree={}'.format(inorder(sensor_tree)))
-sid = sensor_ids[5]
-l = 100
-r = 300
-print('for sid={} range_sum_naive={}, range_sum={}'.format(
-    sid,
-    range_sum_naive(sensors[sid]['data'], l, r),
-    sensors[sid]['fen_tree'].range_sum(l, r),
+
+node, visited = search(sensor_tree, sid)
+print('search sid={}: found={}, visited={}'.format(
+	sid, 
+	node, visited
 ))
+node, visited = search(sensor_tree, 9999)
+print('search sid=9999: found={}, visited={}'.format(
+	node, visited
+))
+
+# sid = sensor_ids[5]
+# l = 100
+# r = 300
+# print('for sid={} range_sum_naive={}, range_sum={}'.format(
+# 	sid,
+# 	range_sum_naive(sensors[sid]['data'], l, r),
+# 	sensors[sid]['fen_tree'].range_sum(l, r),
+# ))

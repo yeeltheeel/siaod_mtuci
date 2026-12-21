@@ -23,28 +23,29 @@ balanced [10, 20, 30] is [20, 10, 30]
 double rotation of [30, 10, 20] is [20, 10, 30]
 double rotation of [10, 30, 20] is [20, 10, 30]
 
-range_sum_naive elapsed=0.7431s
+range_sum_naive elapsed=2.5069s
 
-build_prefix elapsed=0.0068s
-range_sum_prefix elapsed=0.0004s
+build_prefix elapsed=0.0131s
+range_sum_prefix elapsed=0.0003s
 
-fenwick range_sum=50890s, sum=50890s for range[75196, 76182]
-fenwick range_sum=3442022s, sum=3442022s for range[30503, 98593]
-fenwick range_sum=664223s, sum=664223s for range[75878, 88959]
-fenwick range_sum=327547s, sum=327547s for range[50569, 57022]
-fenwick range_sum=253257s, sum=253257s for range[62445, 67468]
+fenwick range_sum=382880s, sum=382880s for range[71788, 79422]
+fenwick range_sum=2634388s, sum=2634388s for range[39544, 91951]
+fenwick range_sum=1230864s, sum=1230864s for range[59542, 84002]
+fenwick range_sum=115576s, sum=115576s for range[86652, 88961]
+fenwick range_sum=127197s, sum=127197s for range[82096, 84634]
 
-seg_tree=50890 for range[75196, 76182]
-seg_tree=3442022 for range[30503, 98593]
-seg_tree=664223 for range[75878, 88959]
-seg_tree=327547 for range[50569, 57022]
-seg_tree=253257 for range[62445, 67468]
+seg_tree=382880 for range[71788, 79422]
+seg_tree=2634388 for range[39544, 91951]
+seg_tree=1230864 for range[59542, 84002]
+seg_tree=115576 for range[86652, 88961]
+seg_tree=127197 for range[82096, 84634]
 
-seg_tree_mms=(50890, 1, 100) for range[75196, 76182]
-seg_tree_mms=(3442022, 1, 100) for range[30503, 98593]
-seg_tree_mms=(664223, 1, 100) for range[75878, 88959]
-seg_tree_mms=(327547, 1, 100) for range[50569, 57022]
-seg_tree_mms=(253257, 1, 100) for range[62445, 67468]
+seg_tree_mms=(382880, 1, 100) for range[71788, 79422]
+seg_tree_mms=(2634388, 1, 100) for range[39544, 91951]
+seg_tree_mms=(1230864, 1, 100) for range[59542, 84002]
+seg_tree_mms=(115576, 1, 100) for range[86652, 88961]
+seg_tree_mms=(127197, 1, 100) for range[82096, 84634]
 
-sid_tree=[3, 4, 5, 6, 10, 17, 19, 23, 25, 33, 44, 50, 53, 68, 70, 71, 76, 88, 95, 98]
-for sid=17 range_sum_naive=10183, range_sum=10183
+sid_tree=[8, 9, 15, 21, 33, 39, 41, 44, 58, 59, 61, 63, 70, 76, 77, 86, 87, 90]
+search sid=63: found=63, visited=10
+search sid=9999: found=None, visited=2
