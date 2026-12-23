@@ -43,7 +43,7 @@ def print_graph(G, V=V, comment=""):
 			for u in G[v]:
 				if type(u) == tuple:
 					print("({}, {})".format(
-						u[0], u[1], #V[u[0]], V[u[1]]
+						u[0], u[1],
 					), end=" ")
 				else:
 					print(V[u], end=" ")
@@ -108,7 +108,7 @@ def kosaraju(G):
 	
 	Gt = {v: [] for v in G}
 	for u in G:
-		for e, i in G[v]:
+		for e, i in G[u]:
 			Gt[e].append(u)
 
 	visited = set()
@@ -134,7 +134,7 @@ def dfs_bridges(v, parent, Gu):
 	tin[v] = low[v] = timer
 	timer += 1
 	child_count = 0
-	for u in Gu:
+	for u in Gu[v]:
 		if u == parent:
 			continue
 		if u in tin:
@@ -142,7 +142,7 @@ def dfs_bridges(v, parent, Gu):
 		else:
 			child_count += 1
 			dfs_bridges(u, v, Gu)
-			low[u] = min(low[v], low[u])
+			low[v] = min(low[v], low[u])
 			if low[u] > tin[v]:
 				bridges.add(
 					(min(v, u), max(v, u))
@@ -173,10 +173,57 @@ print("components(Gu) without bridge={}".format(
 ))
 
 # 4
-def topology_sort():
-	pass
+def topology_sort(C):
+	state = {v: 0 for v in C}
+	order = []
+	has_cycle = [False]
 
-# res = {0, 1, 2} → {3, 4, 5} → {6} → {7}
+	def dfs_topo(v):
+		state[v] = 1
+		for u in C[v]:
+			if state[u] == 0:
+				dfs_topo(u)
+			elif state[u] == 1:
+				has_cycle[0] = True
+		state[v] = 2
+		order.append(v)
+
+	for v in C:
+		if state[v] == 0:
+			dfs_topo(v)
+	order.reverse()
+	return order, has_cycle[0]
+
+def build_condensation(G, sccs):
+	comp_id = {}
+	for i, comp in enumerate(sccs):
+		for v in comp:
+			comp_id[v] = i
+	C = {i: [] for i in range(len(sccs))}
+	for u in G:
+		for v, _ in G[u]:
+			cu, cv = comp_id[u], comp_id[v]
+			if cu != cv and cv not in C[cu]:
+				C[cu].append(cv)
+	return C, comp_id
+
+sccs = kosaraju(G)
+C, comp_id = build_condensation(G, sccs)
+print("condensation adjacency={}".format(C))
+topo, cyc = topology_sort(C)
+print("topo order of condensation={}, cycle={}".format(
+	topo, cyc # res = {0, 1, 2} -> {3, 4, 5} -> {6} -> {7}
+))
+
+C_cycle = {v: list(C[v]) for v in C}
+c7, c3 = comp_id[7], comp_id[3]
+if c3 not in C_cycle[c7]:
+	C_cycle[c7].append(c3)
+topo2, cyc2 = topology_sort(C_cycle)
+print("after adding edge 7->3: topo={}, cycle={}".format(
+	topo2, cyc2
+))
+
 
 # 5
 import heapq as hp
@@ -187,6 +234,16 @@ def dijkstra_heap(G, start=0):
 	parent = {v: None for v in V}
 	dist[start] = 0
 	heap = [(0, start)] # hp.heap()
+	while heap:
+		current_distance, v = hp.heappop(heap)
+		if current_distance > dist[v]:
+			continue
+		for u, w in G[v]:
+			nd = current_distance + w
+			if nd < dist[u]:
+				dist[u] = nd
+				parent[u] = v
+				hp.heappush(heap, (nd, u))
 	return dist, parent
 
 dist, parent = dijkstra_heap(G)
@@ -199,16 +256,73 @@ while current is not None:
     path.append(current)
     current = parent[current]
 path.reverse()
+path_len = sum(
+	w for a, b in zip(path, path[1:])
+	for u, v, w in edges if u == a and v == b
+)
 print("minpath={} : {}".format(
-	sum(path), # res = 18
-	path       # res = 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7
+	path_len, # res = 18
+	path      # res = 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 ))
 
 # 6
-def bellman_ford(G):
-	pass
+N = 8
+
+def bellman_ford(edges, start=0, n=N):
+	dist = {v: INF for v in V}
+	dist[start] = 0
+	for _ in range(n - 1):
+		changed = False
+		for u, v, w in edges:
+			if dist[u] != INF and dist[u] + w < dist[v]:
+				dist[v] = dist[u] + w
+				changed = True
+		if not changed:
+			break
+	for u, v, w in edges:
+		if dist[u] != INF and dist[u] + w < dist[v]:
+			return dist, True
+	return dist, False
+
+edges_neg1 = [(u, v, -2 if (u, v) == (2, 3) else w) for u, v, w in edges]
+dist_bf1, neg1 = bellman_ford(edges_neg1)
+print("bf with 2 -> 3 = -2: dist={}, negative_cycle={}".format(
+	[dist_bf1[v] for v in sorted(V)], neg1))
+
+edges_neg2 = [(u, v, -4 if (u, v) == (4, 5) else w) for u, v, w in edges_neg1]
+dist_bf2, neg2 = bellman_ford(edges_neg2)
+print("bf with 4 -> 5= -4: negative_cycle={}".format(neg2))
 
 # 7
-def floyd_warshall(G):
-	pass
+N = 8
 
+def floyd_warshall(n=N):
+	dist = [[INF] * n for _ in range(n)]
+	for i in range(n):
+		dist[i][i] = 0
+	for u, v, w in edges:
+		if w < dist[u][v]:
+			dist[u][v] = w
+	for k in range(n):
+		for i in range(n):
+			for j in range(n):
+				if dist[i][k] + dist[k][j] < dist[i][j]:
+					dist[i][j] = dist[i][k] + dist[k][j]
+	return dist
+
+fw = floyd_warshall()
+print("floyd-warshall matrix:")
+for row in fw:
+	for x in row:
+		if x != INF:
+			val = int(x)
+		else: 
+			val = 'inf'
+		print("{:^3}".format(
+			val
+		), end=' ')
+	print()
+
+print("floyd_row_0 == dijkstra_dist : {}".format(
+	[fw[0][v] for v in sorted(V)] == [dist[v] for v in sorted(V)]
+))
