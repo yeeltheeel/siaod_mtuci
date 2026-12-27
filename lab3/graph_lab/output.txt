@@ -37,8 +37,8 @@ topo order of condensation=[0, 1, 2, 3], cycle=False
 after adding edge 7->3: topo=[0, 1, 2, 3], cycle=True
 dist={0: 0, 1: 4, 2: 5, 3: 7, 4: 9, 5: 12, 6: 16, 7: 18}
 minpath=18 : [0, 1, 2, 3, 4, 5, 6, 7]
-bf with 2 -> 3 = -2: dist=[0, 4, 5, 3, 5, 8, 12, 14], negative_cycle=False
-bf with 4 -> 5= -4: negative_cycle=True
+bf with 2->3=-2: dist=[0, 4, 5, 3, 5, 8, 12, 14], negative_cycle=False
+bf with 4->5=-4: negative_cycle=True
 floyd-warshall matrix:
  0   4   5   7   9  12  16  18  
  4   0   1   3   5   8  12  14  

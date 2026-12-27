@@ -1,0 +1,166 @@
+index_access(x1000)=0.000162
+linear_search: target=-66 index=0 elapsed=0.000004s
+linear_search: target=-87 index=137 elapsed=0.000008s
+linear_search: target=-82 index=510 elapsed=0.000024s
+linear_search: target=1000000000 index=-1 elapsed=0.003359s
+id=0: list=27 (0.000002s) dict=27 (0.000002s)
+id=50000: list=82 (0.001596s) dict=82 (0.000002s)
+id=99999: list=52 (0.003485s) dict=52 (0.000001s)
+query_count=1000: list=0.014098s dict=0.000100s
+hash(0) = 0
+hash(5) = 5
+hash(-5) = -5
+hash(aaaaaa) = -6322751643254489466
+hash(uwu) = -5043759498899303750
+indexes:
+0 -> 0
+1 -> 1
+2 -> 2
+3 -> 3
+4 -> 4
+5 -> 5
+6 -> 6
+7 -> 7
+8 -> 8
+9 -> 9
+10 -> 0
+11 -> 1
+12 -> 2
+13 -> 3
+14 -> 4
+15 -> 5
+16 -> 6
+17 -> 7
+18 -> 8
+19 -> 9
+20 -> 0
+21 -> 1
+22 -> 2
+23 -> 3
+24 -> 4
+25 -> 5
+26 -> 6
+27 -> 7
+28 -> 8
+29 -> 9
+key_0 -> 0
+key_1 -> 7
+key_2 -> 1
+key_3 -> 1
+key_4 -> 2
+key_5 -> 5
+key_6 -> 2
+key_7 -> 9
+key_8 -> 5
+key_9 -> 9
+key_10 -> 4
+key_11 -> 7
+key_12 -> 3
+key_13 -> 8
+key_14 -> 1
+key_15 -> 1
+key_16 -> 3
+key_17 -> 8
+key_18 -> 9
+key_19 -> 7
+key_20 -> 3
+key_21 -> 5
+key_22 -> 9
+key_23 -> 3
+key_24 -> 3
+key_25 -> 1
+key_26 -> 1
+key_27 -> 0
+key_28 -> 0
+key_29 -> 4
+collisions:
+bucket0: [0, 10, 20, 'key_0', 'key_27', 'key_28']
+bucket1: [1, 11, 21, 'key_2', 'key_3', 'key_14', 'key_15', 'key_25', 'key_26']
+bucket2: [2, 12, 22, 'key_4', 'key_6']
+bucket3: [3, 13, 23, 'key_12', 'key_16', 'key_20', 'key_23', 'key_24']
+bucket4: [4, 14, 24, 'key_10', 'key_29']
+bucket5: [5, 15, 25, 'key_5', 'key_8', 'key_21']
+bucket6: [6, 16, 26]
+bucket7: [7, 17, 27, 'key_1', 'key_11', 'key_19']
+bucket8: [8, 18, 28, 'key_13', 'key_17']
+bucket9: [9, 19, 29, 'key_7', 'key_9', 'key_18', 'key_22']
+bucket[3]=[('b', 20)]
+bucket[8]=[('a', 10), ('k(20)', 63), ('k(26)', 21)]
+bucket[9]=[('c', 30)]
+get(a)=10
+get(b)=20
+get(missing)=None
+remove(b)=True
+get(b)=None (after remove)
+m=10: n=500 load_factor=50.000 collision_count=490 max_chain=61
+m=100: n=500 load_factor=5.000 collision_count=400 max_chain=15
+m=1000: n=500 load_factor=0.500 collision_count=93 max_chain=5
+[2, 5, 7, 9, 11, 10, 15]
+[2, 5, 7, 9, 11, 10, 15]
+[2, 5, 7, 9, 11, 10, 15]
+i=0: value=2 parent=None left=5 right=7
+i=1: value=5 parent=2 left=9 right=11
+i=2: value=7 parent=2 left=10 right=15
+i=3: value=9 parent=5 left=None right=None
+i=4: value=11 parent=5 left=None right=None
+i=5: value=10 parent=7 left=None right=None
+i=6: value=15 parent=7 left=None right=None
+[10]
+push(10) -> data=[10], root=10
+[4, 10]
+push(4) -> data=[4, 10], root=4
+[4, 10, 7]
+push(7) -> data=[4, 10, 7], root=4
+[1, 4, 7, 10]
+push(1) -> data=[1, 4, 7, 10], root=1
+[1, 4, 7, 10, 9]
+push(9) -> data=[1, 4, 7, 10, 9], root=1
+[1, 4, 3, 10, 9, 7]
+push(3) -> data=[1, 4, 3, 10, 9, 7], root=1
+[10, 4, 3, 1, 9, 7]
+[10, 1, 3, 4, 9, 7]
+[1, 4, 3, 10, 9, 7]
+[3, 4, 7, 10, 9]
+[4, 9, 7, 10]
+[7, 9, 10]
+[9, 10]
+[10]
+out_order: [1, 3, 4, 7, 9, 10]
+all tasks:
+priority=1: task_2
+priority=1: task_4
+priority=1: task_8
+priority=2: task_1
+priority=2: task_5
+priority=3: task_3
+priority=3: task_7
+priority=4: task_6
+order: [(1, 'a'), (1, 'b'), (1, 'v')]
+counter_order: [(1, 0, 'b'), (1, 1, 'a'), (1, 2, 'v')]
+k=10: elapsed=0.009115s, top-5=[100, 100, 100, 100, 100]
+k=100: elapsed=0.009032s, top-5=[100, 100, 100, 100, 100]
+k=1000: elapsed=0.009058s, top-5=[100, 100, 100, 100, 100]
+k=10: heap=0.004956 sort=0.008024
+k=100: heap=0.005122 sort=0.008356
+k=1000: heap=0.005730 sort=0.007924
+add: contestant id=1 name=Jane result=88.5
+add: contestant id=2 name=Jonathan result=92.0
+add: contestant id=3 name=Jonah result=95.5
+add: contestant id=4 name=Cecil  result=79.0
+add: contestant id=5 name=Spencer result=91.2
+update: id=4 -> value=('Cecil ', 81.5)
+search: id=3 -> value=('Jonah', 95.5)
+search: id=99 -> value=None
+queue: priority=2 id=1
+queue: priority=1 id=2
+queue: priority=3 id=3
+queue: priority=1 id=4
+process queue:
+check: priority=1 id=2
+check: priority=1 id=4
+check: priority=2 id=1
+check: priority=3 id=3
+top-3:
+1: contestant id=3 name=Jonah result=95.5
+2: contestant id=2 name=Jonathan result=92.0
+3: contestant id=5 name=Spencer result=91.2

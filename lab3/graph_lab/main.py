@@ -224,7 +224,6 @@ print("after adding edge 7->3: topo={}, cycle={}".format(
 	topo2, cyc2
 ))
 
-
 # 5
 import heapq as hp
 INF = 1e5
@@ -286,12 +285,12 @@ def bellman_ford(edges, start=0, n=N):
 
 edges_neg1 = [(u, v, -2 if (u, v) == (2, 3) else w) for u, v, w in edges]
 dist_bf1, neg1 = bellman_ford(edges_neg1)
-print("bf with 2 -> 3 = -2: dist={}, negative_cycle={}".format(
+print("bf with 2->3=-2: dist={}, negative_cycle={}".format(
 	[dist_bf1[v] for v in sorted(V)], neg1))
 
 edges_neg2 = [(u, v, -4 if (u, v) == (4, 5) else w) for u, v, w in edges_neg1]
 dist_bf2, neg2 = bellman_ford(edges_neg2)
-print("bf with 4 -> 5= -4: negative_cycle={}".format(neg2))
+print("bf with 4->5=-4: negative_cycle={}".format(neg2))
 
 # 7
 N = 8

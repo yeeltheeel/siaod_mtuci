@@ -1,7 +1,5 @@
-%\chapter*{Введение}
-\chap{Введение}
+\ssr{Введение}
 
-%\tab
 Целью данной лабораторной работы является изучение влияния способа организации данных на скорость выполнения основных операций, освоение доступа к данным по индексу и по ключу, понимание принцип работы хеш-таблиц и причины возникновения коллизий, обучение работы с бинарной кучей и приоритетной очередью, а также реализация поиск Top-K элементов без полной сортировки данных.
 \newline
 
@@ -14,164 +12,206 @@
 	\item сравнить два способа поиска нескольких наибольших элементов.
 \end{enumerate}
 
-\chap{Выполнение}
+\ssr{Выполнение}
 
-\sect{Задание 1. Создание проекта}
+\ssection{Задание 1. Создание проекта}
+
+Стуктура проекта и список импоротов и констант представлены на рисунке~\ref{struct} и в листинге~\ref{og} соответсвенно.
 
 \begin{figure}[!htbp]
 	\centering
 	\includegraphics[width=0.6\linewidth]{"Screenshot 2026-09-28 031606"}
 	\caption{Структура проекта}
+	\label{struct}
 \end{figure}
 \FloatBarrier
 
 \lstinputlisting[
+	label={og},
 	style=python, 
 	caption={Список импортов и константы},
 	firstline=1,
-	lastline=9
+	lastline=10
 ]{main.py}
 
-\sect{Задание 2. Доступ по индексу и линейный поиск}
+\ssection{Задание 2. Доступ по индексу и линейный поиск}
+
+Реализация линейного поиска представлена в листинге~\ref{index}.
+Вывод по заданию представлен в листинге~\ref{output1}.
 
 \lstinputlisting[
+	label={index},
 	style=python, 
-	caption={Задание 2},
-	firstline=17,
-	lastline=24
+	caption={Код реализации линейного поиска},
+	firstline=16,
+	lastline=20
 ]{main.py}
 
-\sect{Задание 3. Доступ по ключу}
+\lstoutputvebatim[firstline=1,lastline=5]{fast_data_access/output.txt}{Вывод доступа по индексу и линейного поиска}{output1}
+
+\ssection{Задание 3. Доступ по ключу}
+
+Реализация доступа по ключу представлена в листинге~\ref{index}.
+Вывод по заданию представлен в листинге~\ref{output2}.
 
 \lstinputlisting[
+	label={key},
 	style=python, 
-	caption={Задание 3},
-	firstline=27,
-	lastline=42
+	caption={Код реализации доступа по ключу},
+	firstline=42,
+	lastline=46
 ]{main.py}
 
-\sect{Задание 4. Исследование функции hash()}
+\lstoutputvebatim[firstline=6,lastline=9]{fast_data_access/output.txt}{Вывод доступа по ключу}{output2}
+
+\ssection{Задание 4. Исследование функции hash()}
+
+Реализация функци bucket\_index представлена в листинге~\ref{index}.
+Вывод по заданию представлен в листингах~\ref{output3} и~\ref{output33}.
 
 \lstinputlisting[
+	label={hash},
 	style=python, 
-	caption={Задание 4},
-	firstline=45,
-	lastline=55
+	caption={Код реализации bucket\_index},
+	firstline=98,
+	lastline=99
 ]{main.py}
 
-\sect{Задание 5. Простая хеш-таблица методом цепочек}
+\lstoutputvebatim[firstline=10,lastline=14]{fast_data_access/output.txt}{Вывод исследования функции hash()}{output3}
+
+\lstoutputvebatim[firstline=76,lastline=86]{fast_data_access/output.txt}{Вывод исследования функции hash()}{output33}
+
+\ssection{Задание 5. Простая хеш-таблица методом цепочек}
+
+Реализация методов set, get и remove класса HashTable представлена в листинге~\ref{hashtbl:setget}.
+Вывод по заданию представлен в листинге~\ref{output4}.
 
 \lstinputlisting[
+	label={hashtbl:setget},
 	style=python, 
-	caption={Задание 5},
-	firstline=58,
-	lastline=59
-]{main.py}
-
-\lstinputlisting[
-	style=python, 
-	caption={Класс хэш-таблицы (методы set, get, remove)},
-	linerange={1-7, 9-18}
+	caption={Класс HashTable (методы set, get, remove)},
+	linerange={1-8, 9-41}
 ]{hash_table.py}
 
-\sect{Задание 6. Коэффициент заполнения и коллизии}
+\lstoutputvebatim[firstline=87,lastline=94]{fast_data_access/output.txt}{Вывод HashTable}{output4}
+
+\ssection{Задание 6. Коэффициент заполнения и коллизии}
+
+Реализация методов load\_factor и collision\_count класса HashTable представлена в листинге~\ref{hashtbl:load}.
+Вывод по заданию представлен в листинге~\ref{output5}.
 
 \lstinputlisting[
+	label={hashtbl:load},
 	style=python, 
-	caption={Задание 6},
-	firstline=62,
-	lastline=63
-]{main.py}
-
-\lstinputlisting[
-	style=python, 
-	caption={Класс хэш-таблицы (методы load\_factor, collision\_count)},
-	linerange={1-9, 18-26}
+	caption={Класс HashTable (методы load\_factor, collision\_count)},
+	linerange={1-8, 42-53}
 ]{hash_table.py}
 
-\sect{Задание 7. Представление бинарной кучи}
+\lstoutputvebatim[firstline=95,lastline=97]{fast_data_access/output.txt}{Вывод HashTable}{output5}
+
+\ssection{Задание 7. Представление бинарной кучи}
+
+Реализация класса MinHeap представлена в листинге~\ref{binheap:init}.
+Вывод по заданию представлен в листинге~\ref{output6}.
 
 \lstinputlisting[
+	label={binheap:init},
 	style=python, 
-	caption={Задание 7},
-	firstline=66,
-	lastline=68
-]{main.py}
-
-\lstinputlisting[
-	style=python, 
-	caption={Код реализации sift up и вставки},
+	caption={Класс MinHeap},
 	linerange={1-15}
 ]{binary_heap.py}
 
-\sect{Задание 8. Реализация sift up и вставки}
+\lstoutputvebatim[firstline=98,lastline=107]{fast_data_access/output.txt}{Вывод MinHeap}{output6}
+
+\ssection{Задание 8. Реализация sift up и вставки}
+
+Реализация методов sift\_up и push класса MinHeap представлена в листинге~\ref{binheap:siftup}.
+Вывод по заданию представлен в листинге~\ref{output7}.
 
 \lstinputlisting[
+	label={binheap:siftup},
 	style=python, 
-	caption={Задание 8},
-	firstline=71,
-	lastline=72
-]{main.py}
-
-\lstinputlisting[
-	style=python, 
-	caption={Код реализации sift up и вставки},
-	linerange={1-7, 16-27}
+	caption={Класс MinHeap (методы sift up и вставка)},
+	linerange={1-7, 17-28}
 ]{binary_heap.py}
 
-\sect{Задание 9. Реализация sift down и извлечения корня}
+\lstoutputvebatim[firstline=108,lastline=119]{fast_data_access/output.txt}{Вывод MinHeap}{output7}
+
+\ssection{Задание 9. Реализация sift down и извлечения корня}
+
+Реализация методов sift\_down и pop класса MinHeap представлена в листинге~\ref{binheap:siftdown}.
+Вывод по заданию представлен в листинге~\ref{output8}.
 
 \lstinputlisting[
+	label={binheap:siftdown},
 	style=python, 
-	caption={Задание 9},
-	firstline=75,
-	lastline=76
-]{main.py}
-
-\lstinputlisting[
-	style=python, 
-	caption={Код реализации sift down и извлечения корня},
-	linerange={1-7, 28-54}
+	caption={Класс MinHeap (методы sift down и извлечение корня)},
+	linerange={1-7, 30-55}
 ]{binary_heap.py}
 
-\sect{Задание 10. Приоритетная очередь}
+\lstoutputvebatim[firstline=120,lastline=128]{fast_data_access/output.txt}{Вывод MinHeap}{output8}
+
+\ssection{Задание 10. Приоритетная очередь}
+
+Реализация приоритетной очереди представлена в листинге~\ref{heapq}.
+Вывод по заданию представлен в листинге~\ref{output9}.
 
 \lstinputlisting[
+	label={heapq},
 	style=python, 
-	caption={Задание 10},
-	firstline=79,
-	lastline=81
+	caption={Код реализации приоритетной очереди},
+	firstline=189,
+	lastline=202
 ]{main.py}
 
-\sect{Задание 11. Top-K с полной сортировкой}
+\lstoutputvebatim[firstline=129,lastline=139]{fast_data_access/output.txt}{Вывод приоритетной очереди}{output9}
+
+\ssection{Задание 11. Top-K с полной сортировкой}
+
+Реализация Top-K с полной сортировкой представлена в листинге~\ref{topk:fullsort}.
+Вывод по заданию представлен в листинге~\ref{output10}.
 
 \lstinputlisting[
+	label={topk:fullsort},
 	style=python, 
-	caption={Задание 11},
-	firstline=84,
-	lastline=87
+	caption={Код реализации Top-K с полной сортировкой},
+	firstline=227,
+	lastline=231
 ]{main.py}
 
-\sect{Задание 12. Top-K с помощью кучи}
+\lstoutputvebatim[firstline=140,lastline=142]{fast_data_access/output.txt}{Вывод Top-K}{output10}
+
+\ssection{Задание 12. Top-K с помощью кучи}
+
+Реализация Top-K с помощью кучи представлена в листинге~\ref{topk:heap}.
+Вывод по заданию представлен в листинге~\ref{output11}.
 
 \lstinputlisting[
+	label={topk:heap},
 	style=python, 
-	caption={Задание 12},
-	firstline=90,
-	lastline=92
+	caption={Код реализации Top-K с помощью кучи},
+	firstline=237,
+	lastline=244
 ]{main.py}
 
-\sect{Задание 13. Самостоятельная работа}
+\lstoutputvebatim[firstline=143,lastline=145]{fast_data_access/output.txt}{Вывод Top-K}{output11}
+
+\ssection{Задание 13. Самостоятельная работа}
+
+Реализация системы обработки результатов соревнования представлена в листинге~\ref{task}.
+Вывод по заданию представлен в листинге~\ref{output12}.
 
 \lstinputlisting[
+	label={task},
 	style=python, 
-	caption={Задание 13},
-	firstline=95,
-	lastline=96
+	caption={Система обработки результатов соревнования},
+	firstline=261,
+	lastline=304
 ]{main.py}
 
+\lstoutputvebatim[firstline=146,lastline=166]{fast_data_access/output.txt}{Вывод результатов}{output12}
 
-\chap{Вывод}
+\ssr{Вывод}
 
 В ходе лабораторной работы:
 \begin{itemize}
@@ -188,7 +228,7 @@
 	\item была оценена сложность основных операций и выбрана структура данных исходя из требуемых операций.
 \end{itemize}
 
-\chap{Контрольные вопросы}
+\ssr{Контрольные вопросы}
 
 \begin{enumerate}
 	\item \textit{Почему выбор структуры данных влияет на скорость программы?}\newline
